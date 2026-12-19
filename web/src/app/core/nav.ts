@@ -42,6 +42,11 @@ const calendar: NavItem = {
   description: 'School events, holidays and exams, and what is coming up',
   permission: 'calendar.read',
 };
+const guide: NavItem = {
+  label: 'User guide',
+  path: '/app/guide',
+  description: 'How to use each part of the system, step by step',
+};
 const academicSetup: NavItem = {
   label: 'Academic setup',
   path: '/app/academic-setup',
@@ -225,6 +230,7 @@ const myTimetable: NavItem = {
 export const NAV_ENTRIES: NavEntry[] = [
   { label: 'Dashboard', icon: 'home', section: 'overview', item: dashboard },
   { label: 'Calendar', icon: 'calendar', section: 'overview', item: calendar },
+  { label: 'User guide', icon: 'help', section: 'overview', item: guide },
   { label: 'Admissions', icon: 'clipboard', section: 'office', items: [admissions, forms] },
   {
     label: 'Students',
