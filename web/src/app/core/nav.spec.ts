@@ -14,13 +14,13 @@ describe('visibleEntries', () => {
       'Fee collection',
       'Fee setup',
     ]);
-    // Dashboard has no permission, so everyone gets it.
+    // Dashboard and the user guide have no permission, so everyone gets them.
     expect(entries.some((e) => e.label === 'Dashboard')).toBe(true);
   });
 
   it('drops a group with no openable page', () => {
     const labels = visibleEntries(NAV_ENTRIES, has()).map((e) => e.label);
-    expect(labels).toEqual(['Dashboard']);
+    expect(labels).toEqual(['Dashboard', 'User guide']);
   });
 
   it('keeps single links as links and groups as groups', () => {
@@ -32,7 +32,7 @@ describe('visibleEntries', () => {
 
   it('shows the calendar to anyone who may read it', () => {
     const entries = visibleEntries(NAV_ENTRIES, has('calendar.read'));
-    expect(entries.map((e) => e.label)).toEqual(['Dashboard', 'Calendar']);
+    expect(entries.map((e) => e.label)).toEqual(['Dashboard', 'Calendar', 'User guide']);
   });
 
   it('lists every page once for the dashboard shortcuts', () => {

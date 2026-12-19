@@ -156,6 +156,10 @@ export const routes: Routes = [
           import('./features/timetable/my-timetable-page').then((m) => m.MyTimetablePage),
       },
       {
+        path: 'guide',
+        loadComponent: () => import('./features/guide/guide-page').then((m) => m.GuidePage),
+      },
+      {
         path: 'calendar',
         canActivate: [permissionGuard('calendar.read')],
         loadComponent: () =>
@@ -331,6 +335,10 @@ export const routes: Routes = [
         data: { kind: 'fees' },
         loadComponent: () =>
           import('./features/portal/portal-child-page').then((m) => m.PortalChildPage),
+      },
+      {
+        path: 'guide',
+        loadComponent: () => import('./features/guide/guide-page').then((m) => m.GuidePage),
       },
       {
         path: 'calendar',

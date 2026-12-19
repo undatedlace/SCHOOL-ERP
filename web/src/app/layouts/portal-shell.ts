@@ -77,6 +77,7 @@ export class PortalShell {
     { label: 'Calendar', path: '/portal/calendar' },
     { label: 'Messages', path: '/portal/messages' },
     { label: 'Notices', path: '/portal/notices' },
+    { label: 'Guide', path: '/portal/guide' },
   ];
   protected readonly school = httpResource<School>(() => '/api/school');
   private readonly children = inject(PortalChildren);
