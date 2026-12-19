@@ -76,6 +76,30 @@ describe('route guards', () => {
     expect(await run(portalGuard, me())).toBe('/app');
   });
 
+  it('staffGuard and portalGuard wait for the session to load (a page reload starts them early)', async () => {
+    // Before the session has loaded nobody is known. The guards must wait instead of deciding from nothing.
+    const loadAs = (user: Me) => {
+      auth.me.set(null);
+      vi.spyOn(auth, 'ensureLoaded').mockImplementation(async () => {
+        await Promise.resolve();
+        auth.me.set(user);
+        return user;
+      });
+    };
+    const call = async (guard: CanActivateFn) => {
+      const result = await TestBed.runInInjectionContext(() =>
+        guard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+      );
+      return result instanceof UrlTree ? router.serializeUrl(result) : (result as boolean);
+    };
+    loadAs(me({ roles: ['PARENT'] }));
+    expect(await call(portalGuard)).toBe(true);
+    loadAs(me({ roles: ['PARENT'] }));
+    expect(await call(staffGuard)).toBe('/portal');
+    loadAs(me());
+    expect(await call(staffGuard)).toBe(true);
+  });
+
   it('permissionGuard: redirects home when the permission is missing', async () => {
     expect(await run(permissionGuard('academics.read'), me())).toBe(true);
     expect(await run(permissionGuard('users.manage'), me())).toBe('/app');

@@ -31,15 +31,22 @@ export const guestGuard: CanActivateFn = async () => {
 };
 
 /** The staff area is for everyone except portal-only users (parents, students). */
-export const staffGuard: CanActivateFn = () => {
+export const staffGuard: CanActivateFn = async () => {
+  // Wait for the session to load: on a page reload the guards start together, and who the user is
+  // is not known until it has.
   const auth = inject(AuthService);
-  return auth.isPortalUser() ? inject(Router).createUrlTree(['/portal']) : true;
+  const router = inject(Router);
+  await auth.ensureLoaded();
+  return auth.isPortalUser() ? router.createUrlTree(['/portal']) : true;
 };
 
 /** The portal is for portal-only users. */
-export const portalGuard: CanActivateFn = () => {
+export const portalGuard: CanActivateFn = async () => {
+  // As in staffGuard: without waiting, a reload of /portal/attendance bounced to the portal home.
   const auth = inject(AuthService);
-  return auth.isPortalUser() ? true : inject(Router).createUrlTree(['/app']);
+  const router = inject(Router);
+  await auth.ensureLoaded();
+  return auth.isPortalUser() ? true : router.createUrlTree(['/app']);
 };
 
 /** Hides a page (the API still enforces it): `canActivate: [permissionGuard('users.manage')]`. */
